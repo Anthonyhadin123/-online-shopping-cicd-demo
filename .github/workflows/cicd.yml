@@ -1,0 +1,32 @@
+name: Online Shopping CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: 2. Set up Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. Install Testing Dependencies
+        run: pip install pytest
+
+      - name: 4. Run Automated Unit Tests (CI)
+        run: pytest
+
+      - name: 5. Automated Build & Deployment (CD)
+        run: |
+          echo "All tests passed! Packaging Online Shopping App..."
+          python app.py
+          echo "Deployment to Production Server completed automatically!"
